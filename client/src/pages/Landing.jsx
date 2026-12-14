@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import clinicHeroBg from '../assets/clinic-hero-bg.jpg';
 
 /* ─── Interactive Canvas Background ─── */
 function InteractiveCanvas() {
@@ -312,7 +313,7 @@ export default function Landing() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", background: isLight ? '#e8f5f3' : '#060912', color: isLight ? '#0d2d26' : '#fff', minHeight: '100vh', overflowX: 'hidden', transition: 'background 0.3s ease, color 0.3s ease' }}>
+    <div style={{ position: 'relative', fontFamily: "'Inter', sans-serif", background: isLight ? '#e8f5f3' : '#060912', color: isLight ? '#0d2d26' : '#fff', minHeight: '100vh', overflowX: 'hidden', transition: 'background 0.3s ease, color 0.3s ease' }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -408,9 +409,55 @@ export default function Landing() {
       </nav>
 
       {/* ── Hero ── */}
-      {isLight && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '700px', background: 'linear-gradient(160deg, #00695c 0%, #00897b 30%, #26a69a 60%, #4db6ac 85%, #e8f5f3 100%)', zIndex: 0, pointerEvents: 'none' }} />}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '760px',
+          overflow: 'hidden',
+          pointerEvents: 'none',
+          background: isLight
+            ? 'linear-gradient(160deg, #00695c 0%, #00897b 32%, #26a69a 62%, #4db6ac 84%, rgba(232,245,243,0) 100%)'
+            : 'transparent',
+        }}
+      >
+        <img
+          src={clinicHeroBg}
+          alt=""
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center 42%',
+            opacity: isLight ? 0.36 : 0.25,
+            mixBlendMode: isLight ? 'normal' : 'screen',
+            filter: isLight
+              ? 'contrast(1.06) saturate(1.12)'
+              : 'invert(1) hue-rotate(180deg) contrast(1.18) brightness(0.95)',
+            maskImage:
+              'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 24%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 96%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 24%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 96%)',
+            transition: 'opacity 0.3s ease, filter 0.3s ease',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: isLight
+              ? 'radial-gradient(ellipse 52% 58% at 50% 42%, rgba(0, 92, 80, 0.5) 0%, rgba(0, 121, 107, 0.18) 60%, transparent 100%)'
+              : 'radial-gradient(ellipse 52% 58% at 50% 42%, rgba(6, 9, 18, 0.65) 0%, transparent 100%)',
+          }}
+        />
+      </div>
       <section style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '3rem 5% 5rem', maxWidth: '900px', margin: '0 auto' }}>
-        <div className="hero-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(0,191,165,0.1)', border: '1px solid rgba(0,191,165,0.25)', borderRadius: '999px', padding: '0.4rem 1.1rem', fontSize: '0.78rem', color: '#00bfa5', fontWeight: 600, marginBottom: '2rem', position: 'relative' }}>
+        <div className="hero-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: isLight ? 'rgba(255,255,255,0.14)' : 'rgba(0,191,165,0.1)', border: `1px solid ${isLight ? 'rgba(178,255,237,0.38)' : 'rgba(0,191,165,0.25)'}`, borderRadius: '999px', padding: '0.4rem 1.1rem', fontSize: '0.78rem', color: isLight ? '#e0fff9' : '#00bfa5', fontWeight: 600, marginBottom: '2rem', position: 'relative', backdropFilter: 'blur(8px)' }}>
           <span className="badge-pulse" style={{ position: 'relative', display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#00bfa5' }} />
           ✨ Clinic Appointment & Follow-up Analyzer — Now Live
         </div>

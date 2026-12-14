@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import clinicHeroBg from '../assets/clinic-hero-bg.jpg';
+import clinicHeroBgDark from '../assets/clinic-hero-bg-dark.jpg';
 
 /* ─── Interactive Canvas Background ─── */
 function InteractiveCanvas() {
@@ -409,93 +410,85 @@ export default function Landing() {
       </nav>
 
       {/* ── Hero ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '760px',
-          overflow: 'hidden',
-          pointerEvents: 'none',
-          background: isLight
-            ? 'linear-gradient(160deg, #00695c 0%, #00897b 32%, #26a69a 62%, #4db6ac 84%, rgba(232,245,243,0) 100%)'
-            : 'transparent',
-        }}
-      >
-        <img
-          src={clinicHeroBg}
-          alt=""
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center 42%',
-            opacity: isLight ? 0.36 : 0.25,
-            mixBlendMode: isLight ? 'normal' : 'screen',
-            filter: isLight
-              ? 'contrast(1.06) saturate(1.12)'
-              : 'invert(1) hue-rotate(180deg) contrast(1.18) brightness(0.95)',
-            maskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 24%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 96%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 24%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 96%)',
-            transition: 'opacity 0.3s ease, filter 0.3s ease',
-          }}
-        />
+      <div style={{ position: 'relative', overflow: 'hidden' }}>
         <div
+          aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
-            background: isLight
-              ? 'radial-gradient(ellipse 52% 58% at 50% 42%, rgba(0, 92, 80, 0.5) 0%, rgba(0, 121, 107, 0.18) 60%, transparent 100%)'
-              : 'radial-gradient(ellipse 52% 58% at 50% 42%, rgba(6, 9, 18, 0.65) 0%, transparent 100%)',
+            pointerEvents: 'none',
           }}
-        />
+        >
+          <img
+            src={isLight ? clinicHeroBg : clinicHeroBgDark}
+            alt=""
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 52%',
+              opacity: isLight ? 0.94 : 0.72,
+              mixBlendMode: isLight ? 'normal' : 'screen',
+              maskImage:
+                'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%)',
+              transition: 'opacity 0.3s ease',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: isLight
+                ? 'radial-gradient(ellipse 46% 54% at 50% 45%, rgba(242, 251, 249, 0.74) 0%, rgba(242, 251, 249, 0.24) 65%, transparent 100%)'
+                : 'radial-gradient(ellipse 48% 54% at 50% 45%, rgba(6, 9, 18, 0.55) 0%, transparent 100%)',
+            }}
+          />
+        </div>
+        <section style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '3.5rem 5% 7rem', maxWidth: '900px', margin: '0 auto' }}>
+          <div className="hero-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: isLight ? 'rgba(0,105,92,0.1)' : 'rgba(0,191,165,0.12)', border: `1px solid ${isLight ? 'rgba(0,105,92,0.28)' : 'rgba(0,191,165,0.3)'}`, borderRadius: '999px', padding: '0.4rem 1.1rem', fontSize: '0.78rem', color: isLight ? '#00695c' : '#00e5cc', fontWeight: 600, marginBottom: '2rem', position: 'relative', backdropFilter: 'blur(8px)' }}>
+            <span className="badge-pulse" style={{ position: 'relative', display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#00bfa5' }} />
+            ✨ Clinic Appointment & Follow-up Analyzer — Now Live
+          </div>
+
+          <h1 className="hero-title" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', fontWeight: 900, lineHeight: 1.08, letterSpacing: '-2px', marginBottom: '1.75rem', color: isLight ? '#0d2d26' : '#fff' }}>
+            <span style={{ opacity: isLight ? 1 : 0.94 }}>
+              The Smarter Way<br />to Run Your
+            </span>{' '}
+            <span style={{ background: isLight ? 'linear-gradient(135deg, #00695c, #00897b, #00bfa5)' : 'linear-gradient(135deg, #00bfa5, #00e5cc, #0097a7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', backgroundSize: '200%', animation: 'shimmer 3s linear infinite', display: 'inline-block' }}>
+              Clinic.
+            </span>
+          </h1>
+
+          <p className="hero-sub" style={{ fontSize: '1.15rem', color: isLight ? '#2c5b52' : 'rgba(255,255,255,0.68)', lineHeight: 1.75, maxWidth: '620px', margin: '0 auto 2.5rem' }}>
+            Find missed appointments, prioritize urgent follow-ups, manage complaints & tickets — all automated with{' '}
+            <span style={{ color: isLight ? '#00796b' : '#00bfa5', fontWeight: 700 }}>smart priority scoring</span> and{' '}
+            <span style={{ color: isLight ? '#00796b' : '#00bfa5', fontWeight: 700 }}>next-action suggestions</span>.
+          </p>
+
+          <div className="hero-cta" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '3.5rem' }}>
+            <Link to="/register" className="glow-btn" style={{ padding: '0.9rem 2.25rem', borderRadius: '12px', background: 'linear-gradient(135deg,#00bfa5,#0097a7)', color: '#fff', fontWeight: 700, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 8px 32px rgba(0,191,165,0.4)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              Start Free Today <span style={{ fontSize: '1.1rem' }}>→</span>
+            </Link>
+            <Link to="/login" style={{ padding: '0.9rem 2.25rem', borderRadius: '12px', background: isLight ? 'rgba(255,255,255,0.86)' : 'rgba(255,255,255,0.06)', color: isLight ? '#00695c' : '#fff', fontWeight: 600, fontSize: '1rem', textDecoration: 'none', border: isLight ? '1px solid rgba(0,105,92,0.28)' : '1px solid rgba(255,255,255,0.3)', display: 'flex', alignItems: 'center', gap: '0.5rem', transition: 'all 0.2s', backdropFilter: 'blur(8px)', boxShadow: isLight ? '0 4px 16px rgba(0,105,92,0.1)' : 'none' }}>
+              View Dashboard 📊
+            </Link>
+          </div>
+
+          {/* Trust line */}
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1.5rem', fontSize: '0.78rem', color: isLight ? '#3d6b62' : 'rgba(255,255,255,0.45)', flexWrap: 'wrap', fontWeight: 500 }}>
+            {['✅ No credit card required', '✅ Set up in 2 minutes', '✅ Free forever plan'].map(t => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        </section>
       </div>
-      <section style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '3rem 5% 5rem', maxWidth: '900px', margin: '0 auto' }}>
-        <div className="hero-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: isLight ? 'rgba(255,255,255,0.14)' : 'rgba(0,191,165,0.1)', border: `1px solid ${isLight ? 'rgba(178,255,237,0.38)' : 'rgba(0,191,165,0.25)'}`, borderRadius: '999px', padding: '0.4rem 1.1rem', fontSize: '0.78rem', color: isLight ? '#e0fff9' : '#00bfa5', fontWeight: 600, marginBottom: '2rem', position: 'relative', backdropFilter: 'blur(8px)' }}>
-          <span className="badge-pulse" style={{ position: 'relative', display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#00bfa5' }} />
-          ✨ Clinic Appointment & Follow-up Analyzer — Now Live
-        </div>
-
-        <h1 className="hero-title" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', fontWeight: 900, lineHeight: 1.08, letterSpacing: '-2px', marginBottom: '1.75rem', color: '#fff' }}>
-          <span style={{ opacity: isLight ? 1 : 0.92 }}>
-            The Smarter Way<br />to Run Your
-          </span>{' '}
-          <span style={{ background: isLight ? 'linear-gradient(135deg, #b2ffed, #e0f7fa, #ccf5f0)' : 'linear-gradient(135deg, #00bfa5, #00e5cc, #0097a7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', backgroundSize: '200%', animation: 'shimmer 3s linear infinite', display: 'inline-block' }}>
-            Clinic.
-          </span>
-        </h1>
-
-        <p className="hero-sub" style={{ fontSize: '1.15rem', color: isLight ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.5)', lineHeight: 1.75, maxWidth: '620px', margin: '0 auto 2.5rem' }}>
-          Find missed appointments, prioritize urgent follow-ups, manage complaints & tickets — all automated with{' '}
-          <span style={{ color: isLight ? '#b2ffed' : '#00bfa5', fontWeight: 600 }}>smart priority scoring</span> and{' '}
-          <span style={{ color: isLight ? '#b2ffed' : '#00bfa5', fontWeight: 600 }}>next-action suggestions</span>.
-        </p>
-
-        <div className="hero-cta" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '4rem' }}>
-          <Link to="/register" className="glow-btn" style={{ padding: '0.9rem 2.25rem', borderRadius: '12px', background: 'linear-gradient(135deg,#00bfa5,#0097a7)', color: '#fff', fontWeight: 700, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 8px 32px rgba(0,191,165,0.4)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            Start Free Today <span style={{ fontSize: '1.1rem' }}>→</span>
-          </Link>
-          <Link to="/login" style={{ padding: '0.9rem 2.25rem', borderRadius: '12px', background: isLight ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.05)', color: '#fff', fontWeight: 600, fontSize: '1rem', textDecoration: 'none', border: '1px solid rgba(255,255,255,0.3)', display: 'flex', alignItems: 'center', gap: '0.5rem', transition: 'all 0.2s', backdropFilter: 'blur(8px)' }}>
-            View Dashboard 📊
-          </Link>
-        </div>
-
-        {/* Trust line */}
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1.5rem', fontSize: '0.78rem', color: isLight ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.35)', flexWrap: 'wrap' }}>
-          {['✅ No credit card required', '✅ Set up in 2 minutes', '✅ Free forever plan'].map(t => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-      </section>
 
       {/* ── Dashboard Preview ── */}
-      <section style={{ position: 'relative', zIndex: 1, padding: '0 5% 6rem', maxWidth: '1100px', margin: '0 auto' }}>
+      <section style={{ position: 'relative', zIndex: 1, padding: '0 5% 6rem', maxWidth: '1100px', margin: '-2.5rem auto 0' }}>
         <div className="float-anim" style={{ perspective: '1200px' }}>
           <div style={{ transform: 'rotateX(4deg)', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 60px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.1)' }}>
             <DashboardMockup />
